@@ -1,4 +1,4 @@
-<!-- last_updated: 2026-11-25 -->
+<!-- last_updated: 2026-12-01 -->
 <!-- Authoring guidance: dev-docs/specs/README_SPEC.instructions.md -->
 <!-- rumdl-disable MD033 MD041 -->
 <p align="center">
@@ -12,6 +12,12 @@
   commands work, try them in a built-in emulator, and test yourself with
   quizzes and editing challenges.
 </p>
+
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Proprietary-blue" alt="License: Proprietary"></a>
+  <a href="https://apps.apple.com/app/plain-vim-practice/id6838480775"><img src="https://img.shields.io/badge/platform-iOS-555555" alt="Platform: iOS"></a>
+  <a href="https://play.google.com/store/apps/details?id=com.plaintxtoffice.plainvimpractice"><img src="https://img.shields.io/badge/platform-Android-555555" alt="Platform: Android"></a>
+</p>
 <!-- rumdl-enable MD033 MD041 -->
 
 ---
@@ -22,14 +28,7 @@ Vim's keys do different things in different modes, and the commands only
 become second nature with practice. Plain Vim Practice gives you a pocket
 reference of 67 everyday commands and six short guides, a small Vim-style
 editor for trying commands on practice text, and quizzes, key-combo exercises
-and editing challenges that check what you remember. It needs no account,
-shows no ads, and works offline.
-
-Get it on the
-[App Store](https://apps.apple.com/app/plain-vim-practice/id6838480775) for
-iPhone and iPad, or on
-[Google Play](https://play.google.com/store/apps/details?id=com.plaintxtoffice.plainvimpractice)
-for Android phones and tablets.
+and editing challenges that check what you remember.
 
 ## Features
 
@@ -101,7 +100,7 @@ or opens the contact page.
 ## License
 
 Plain Vim Practice is proprietary software owned by Plain Text Office LLC; all
-rights reserved.
+rights reserved. See [LICENSE](LICENSE).
 
 Vim is free software by Bram Moolenaar and the Vim contributors. Plain Vim
 Practice is an independent study aid and is not affiliated with or endorsed by
