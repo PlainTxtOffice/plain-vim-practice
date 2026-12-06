@@ -1,4 +1,4 @@
-<!-- last_updated: 2026-12-01 -->
+<!-- last_updated: 2026-12-02 -->
 <!-- Authoring guidance: dev-docs/specs/README_SPEC.instructions.md -->
 <!-- rumdl-disable MD033 MD041 -->
 <p align="center">
@@ -28,7 +28,8 @@ Vim's keys do different things in different modes, and the commands only
 become second nature with practice. Plain Vim Practice gives you a pocket
 reference of 67 everyday commands and six short guides, a small Vim-style
 editor for trying commands on practice text, and quizzes, key-combo exercises
-and editing challenges that check what you remember.
+and editing challenges that check what you remember. The commands it teaches
+are standard Vim commands, so they also work in Neovim.
 
 ## Features
 
@@ -80,8 +81,8 @@ The emulator and the challenge list in version 1.0.0 on Android.
 
 | Platform | Download | Notes |
 | --- | --- | --- |
-| iOS | [App Store](https://apps.apple.com/app/plain-vim-practice/id6838480775) | Version 1.0.0. iPhone and iPad, iOS 26 or later. |
-| Android | [Google Play](https://play.google.com/store/apps/details?id=com.plaintxtoffice.plainvimpractice) | Version 1.0.0. Requires Android 8.0 or later. |
+| iOS | [App Store](https://apps.apple.com/app/plain-vim-practice/id6838480775) | Version 1.0.2. iPhone and iPad, iOS 26 or later. |
+| Android | [Google Play](https://play.google.com/store/apps/details?id=com.plaintxtoffice.plainvimpractice) | Version 1.0.2. Requires Android 8.0 or later. |
 
 ## User Manual
 

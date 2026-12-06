@@ -1,11 +1,11 @@
 ---
-last_updated: 2026-11-25
-version: 6.0.1
+last_updated: 2026-12-06
+version: 6.0.2
 link_for_spec: dev-docs/specs/USER_MANUAL_SPEC.instructions.md
 product_versions:
   windows: "0.1.0"
-  ios: "1.0.0"
-  android: "1.0.0"
+  ios: "1.0.2"
+  android: "1.0.2"
 generated_from: "dev-docs/specs/USER_MANUAL_SPEC.instructions.md"
 ---
 
@@ -17,13 +17,15 @@ Plain Vim Practice is a study aid for people learning the Vim text editor, such
 as students, developers, and system administrators. It teaches 67 everyday Vim
 commands in nine categories, explains them in six short guides, and checks what
 you remember with quizzes, key-combo exercises, and 14 editing challenges in a
-built-in Vim-style emulator.
+built-in Vim-style emulator. The commands are standard Vim commands, so they
+also work in Neovim. See
+[Do the commands work in Neovim?](#do-the-commands-work-in-neovim).
 
 | Item | Details |
 | --- | --- |
 | Platforms | iOS on iPhone and iPad on the App Store; Android phones and tablets on Google Play |
 | Interface | Four tabs: **Home**, **Practice**, **Emulator**, and **Docs** |
-| Version | 1.0.0 on iOS and Android |
+| Version | 1.0.2 on iOS and Android |
 
 <!-- Verified from: platform/ios/plain-vim-practice.xcodeproj/project.pbxproj [MARKETING_VERSION, TARGETED_DEVICE_FAMILY] -->
 <!-- Verified from: platform/android/app/build.gradle.kts [versionName] -->
@@ -43,15 +45,15 @@ tracking. It checks your answers on the device and works offline. Its only
 network use is the store (the App Store on iOS, Google Play on Android), for
 the price of Full Access and your purchases.
 
-<!-- Verified from: platform/android/app/src/main/res/values/strings_docs.xml [docs_privacy_services_body, docs_privacy_device_body] -->
-<!-- Verified from: platform/ios/plain-vim-practice/PrivacyPolicyView.swift -->
+<!-- Verified from: dev-docs/website/privacy_page.md [TLDR;, Internet, Purchases] -->
 
 Vim is free software by Bram Moolenaar and the Vim contributors. Plain Vim
 Practice is an independent study aid by Plain Text Office LLC and is not
 affiliated with or endorsed by the Vim project. Its emulator was written for
 this app and contains no Vim code.
 
-<!-- Verified from: platform/android/app/src/main/res/values/strings_docs.xml [docs_privacy_about] -->
+<!-- Verified from: platform/android/app/src/main/res/values/strings_docs.xml [docs_about_vim] -->
+<!-- Verified from: platform/ios/plain-vim-practice/Views/DocsView.swift -->
 
 ## Installation and Setup
 
@@ -205,7 +207,7 @@ A command page shows:
 The text goes on your device's clipboard, ready to paste into another app. Apps
 you paste into, and apps allowed to read the clipboard, can read it.
 
-<!-- Verified from: platform/android/app/src/main/res/values/strings_docs.xml [docs_privacy_copy_body] -->
+<!-- Verified from: dev-docs/website/privacy_page.md [Copying commands] -->
 <!-- Verified from: platform/android/app/src/main/res/values/strings.xml [copy, copied] -->
 
 ### Mark a Command as Learned
@@ -316,11 +318,20 @@ Each question shows an editing task and the text it starts from.
   task, then tap **Check Answer**.
 - **Build the Keys** (**Build the keys that do this.**): tap the pieces under
   **Pieces** in order. They appear under **Your Keys**; tap a placed piece to
-  take it back out. One piece is a decoy that the answer does not need. Tap
+  take it back out. One piece is extra: the answer does not need it. Tap
   **Check Answer** when you are done.
 
+A piece can be more than one key, such as `dd`. The piece `<CR>` stands for
+the Enter key.
+
+Version 1.0.1 shows a short description under each choice on the **Practice**
+tab, keeps the instructions above **Pieces** on screen while you build, and
+labels the correct answer after you check.
+
+<!-- Verified from: platform/ios/plain-vim-practice/Views/PracticeView.swift [ComboMode.blurb] -->
+<!-- Verified from: platform/ios/plain-vim-practice/Views/ComboView.swift [builder, feedback, enterNote] -->
 <!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plainvimpractice/feature/practice/ComboScreen.kt -->
-<!-- Verified from: platform/android/app/src/main/res/values/strings_practice.xml [practice_combo_heading_pick, practice_combo_heading_build, practice_combo_check, practice_combo_your_keys, practice_combo_pieces, practice_combo_decoy] -->
+<!-- Verified from: platform/android/app/src/main/res/values/strings_practice.xml [practice_combo_heading_pick, practice_combo_heading_build, practice_combo_check, practice_combo_your_keys, practice_combo_pieces, practice_combo_build_hint, practice_combo_enter_note] -->
 
 **Combo Results** shows your score and lists the combos to review. To stop
 early, tap **End Practice** and confirm. Combo answers are not saved; only
@@ -383,7 +394,7 @@ emulator stays open. Your edits last while the app runs and are cleared when it
 closes.
 
 <!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plainvimpractice/domain/vim/VimEngine.kt [writeBuffer, requestExit] -->
-<!-- Verified from: platform/android/app/src/main/res/values/strings_docs.xml [docs_privacy_device_body] -->
+<!-- Verified from: dev-docs/website/privacy_page.md [The emulator] -->
 
 ### Choose a Practice Text
 
@@ -536,13 +547,14 @@ Reset does not remove Full Access, which belongs to your store account.
 
 ### Read the Privacy Policy
 
-Open the **Docs** tab, choose **Guides**, and tap **Privacy** under **About**.
-**Contact Plain Text Office**, at the end, opens the contact page in your
-browser. On Android, the policy also has a **Google Play diagnostics** section.
+Open the **Docs** tab, choose **Guides**, and tap **Privacy Policy** under
+**About**. The policy opens on plaintxtoffice.com in your browser; the app
+holds no copy of it.
 
-<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plainvimpractice/feature/docs/PrivacyScreen.kt -->
-<!-- Verified from: platform/android/app/src/main/res/values/strings_docs.xml [docs_privacy_diagnostics_title, docs_privacy_contact] -->
-<!-- Verified from: platform/ios/plain-vim-practice/PrivacyPolicyView.swift -->
+<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plainvimpractice/feature/docs/DocsScreen.kt [DocsRoute, AboutCard] -->
+<!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plainvimpractice/feature/feedback/FeedbackIntents.kt [PRIVACY_URL, openPrivacyPage] -->
+<!-- Verified from: platform/ios/plain-vim-practice/PrivacyPolicyButton.swift -->
+<!-- Verified from: platform/ios/plain-vim-practice/Feedback.swift [privacyPolicyURL] -->
 
 ## Settings and Preferences
 
@@ -625,7 +637,7 @@ Office.
 | The key-combo question count you chose | The app's own storage |
 | The emulator's practice text | Memory only; cleared when the app closes |
 
-<!-- Verified from: platform/android/app/src/main/res/values/strings_docs.xml [docs_privacy_device_body] -->
+<!-- Verified from: dev-docs/website/privacy_page.md [What the app keeps on your device] -->
 <!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plainvimpractice/data/AppDatabase.kt -->
 <!-- Verified from: platform/android/app/src/main/kotlin/com/plaintxtoffice/plainvimpractice/feature/practice/PracticeSettings.kt [SharedPreferencesPracticeSettingsStore] -->
 
@@ -638,15 +650,14 @@ include your progress, and backups may keep earlier copies until they are
 replaced or deleted.
 
 <!-- Verified from: platform/android/app/src/main/AndroidManifest.xml [android:allowBackup="true"] -->
-<!-- Verified from: platform/android/app/src/main/res/values/strings_docs.xml [docs_privacy_removing_body] -->
-<!-- Verified from: docs/PRIVACY.md [Plain Vim Practice for Android] -->
+<!-- Verified from: dev-docs/website/privacy_page.md [What the app keeps on your device, Backup] -->
 
 On iOS, the app has no iCloud sync, but your progress can be included in
 iCloud Backup or a computer backup if you have backups turned on. Uninstalling
 the app removes it from the device.
 
 <!-- Verified from: dev-docs/store_listings/app_store.md [Store Details, iCloud backup] -->
-<!-- Verified from: docs/PRIVACY.md [Removing data] -->
+<!-- Verified from: dev-docs/website/privacy_page.md [What the app keeps on your device, Backup] -->
 
 To clear your progress without uninstalling, use
 [Reset All Progress](#reset-all-progress).
@@ -684,7 +695,7 @@ To clear your progress without uninstalling, use
 No. Everything works offline except buying or restoring Full Access, which
 uses the store.
 
-<!-- Verified from: platform/android/app/src/main/res/values/strings_docs.xml [docs_privacy_services_body] -->
+<!-- Verified from: dev-docs/website/privacy_page.md [Internet] -->
 
 ### Does the emulator run Vim?
 
@@ -692,7 +703,16 @@ No. It is a small Vim-style editor written for this app, and it contains no
 Vim code. It edits a practice text in memory and never opens or saves files on
 your device.
 
-<!-- Verified from: platform/android/app/src/main/res/values/strings_docs.xml [docs_privacy_about] -->
+<!-- Verified from: platform/android/app/src/main/res/values/strings_docs.xml [docs_about_vim] -->
+
+### Do the commands work in Neovim?
+
+Yes. The 67 commands are standard Vim commands, and Neovim runs them the same
+way. One accepted answer differs: the app counts `Y` as another way to type
+`yy`, as in Vim, but Neovim by default makes `Y` yank from the cursor to the
+end of the line.
+
+<!-- Verified from: platform/ios/plain-vim-practice/Models/CommandLibrary.swift [CommandLibrary.all, aliases] -->
 
 ### What does Full Access add?
 
@@ -712,7 +732,7 @@ offline.
 No. It has no account, analytics, advertising, or tracking. Your progress stays
 on your device, and a feedback email is sent only if you send it yourself.
 
-<!-- Verified from: docs/PRIVACY.md [Summary] -->
+<!-- Verified from: dev-docs/website/privacy_page.md [TLDR;] -->
 
 ### Why does my typed answer count as wrong?
 
